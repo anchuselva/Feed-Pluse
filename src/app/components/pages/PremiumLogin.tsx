@@ -6,6 +6,7 @@ import { apiService } from '../../services/api.service';
 import { Lock, Loader2, Shield, ArrowRight, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion } from 'motion/react';
+import { BrandMark } from '../BrandMark';
 
 interface PremiumLoginProps {
   onLoginSuccess: () => void;
@@ -32,26 +33,32 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen overflow-hidden bg-[#070d1d] text-slate-100">
+      <div className="modern-grid absolute inset-0 pointer-events-none" />
+      <div className="ambient-orb absolute -left-20 top-10 h-80 w-80 bg-cyan-400/35" />
+      <div className="ambient-orb ambient-orb-delayed absolute -right-24 bottom-10 h-96 w-96 bg-violet-500/30" />
+      <button type="button" onClick={() => { window.location.hash = ''; }} className="absolute left-5 top-5 z-20 rounded-[1.35rem] border border-white/10 bg-slate-950/65 p-3 shadow-xl shadow-black/20 backdrop-blur-2xl transition hover:-translate-y-0.5 hover:border-cyan-300/25">
+        <BrandMark />
+      </button>
+      <div className="relative mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md">
           {/* Hero Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-10 rounded-[2rem] border border-slate-200 bg-white px-6 py-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+            className="surface-lift hairline-panel mb-7 rounded-[2rem] bg-slate-950/75 px-6 py-8 shadow-2xl shadow-cyan-500/10 backdrop-blur-2xl"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-indigo-600 text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-3xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-200 shadow-lg shadow-cyan-500/10">
                 <Shield className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-indigo-600 dark:text-indigo-400">Admin Access</p>
-                <h1 className="mt-3 text-3xl font-semibold text-slate-900 dark:text-white">Sign in to FeedPulse</h1>
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-300">Admin Access</p>
+                <h1 className="font-display mt-3 text-4xl font-semibold text-white">Sign in to FeedPulse</h1>
               </div>
             </div>
-            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-4 text-sm leading-6 text-slate-400">
               Restrict access to product feedback management and AI review tools.
             </p>
           </motion.div>
@@ -61,13 +68,13 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="rounded-[2rem] border border-slate-200 bg-white px-8 py-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+            className="surface-lift hairline-panel rounded-[2rem] bg-slate-950/85 px-8 py-8 shadow-2xl shadow-black/20 backdrop-blur-2xl"
           >
             <div className="mb-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+              <h2 className="font-display mb-1 text-2xl font-semibold text-white">
                 Sign In
               </h2>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-slate-400">
                 Enter your credentials to access the admin dashboard
               </p>
             </div>
@@ -79,7 +86,7 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
                 transition={{ delay: 0.4 }}
                 className="space-y-2"
               >
-                <Label htmlFor="email" className="text-gray-900 dark:text-white">
+                <Label htmlFor="email" className="text-slate-200">
                   Email
                 </Label>
                 <Input
@@ -90,7 +97,7 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={loading}
                   required
-                  className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400"
+                  className="border-white/10 bg-white/5 text-white placeholder:text-slate-600"
                 />
               </motion.div>
 
@@ -100,7 +107,7 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
                 transition={{ delay: 0.5 }}
                 className="space-y-2"
               >
-                <Label htmlFor="password" className="text-gray-900 dark:text-white">
+                <Label htmlFor="password" className="text-slate-200">
                   Password
                 </Label>
                 <Input
@@ -111,7 +118,7 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={loading}
                   required
-                  className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:border-indigo-500 dark:focus:border-indigo-400"
+                  className="border-white/10 bg-white/5 text-white placeholder:text-slate-600"
                 />
               </motion.div>
 
@@ -122,7 +129,7 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
               >
                 <Button
                   type="submit"
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md transition-all duration-300"
+                  className="shine-button w-full rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 text-slate-950 shadow-lg shadow-cyan-500/20"
                   disabled={loading}
                 >
                   {loading ? (
@@ -145,31 +152,31 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="mt-6 p-5 bg-gradient-to-br from-indigo-50/50 to-purple-50/50 dark:from-indigo-950/30 dark:to-purple-950/30 backdrop-blur-sm rounded-2xl border border-indigo-100 dark:border-indigo-900/50"
+              className="mt-6 rounded-2xl border border-violet-300/15 bg-gradient-to-br from-cyan-300/[0.06] to-violet-400/[0.08] p-5 backdrop-blur-sm"
             >
               <div className="flex items-start gap-3 mb-3">
-                <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-violet-500">
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">
+                  <p className="mb-1 text-sm font-medium text-white">
                     Demo Credentials
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                  <p className="text-xs text-slate-400">
                     Use these credentials to access the dashboard
                   </p>
                 </div>
               </div>
               <div className="space-y-1.5 pl-11">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Email:</span>
-                  <code className="text-xs font-mono text-indigo-600 dark:text-indigo-400 bg-white/50 dark:bg-gray-800/50 px-2 py-0.5 rounded">
+                  <span className="text-xs text-slate-500">Email:</span>
+                  <code className="rounded bg-white/5 px-2 py-0.5 font-mono text-xs text-cyan-300">
                     admin@feedpulse.com
                   </code>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Password:</span>
-                  <code className="text-xs font-mono text-indigo-600 dark:text-indigo-400 bg-white/50 dark:bg-gray-800/50 px-2 py-0.5 rounded">
+                  <span className="text-xs text-slate-500">Password:</span>
+                  <code className="rounded bg-white/5 px-2 py-0.5 font-mono text-xs text-cyan-300">
                     admin123
                   </code>
                 </div>
@@ -189,9 +196,9 @@ export function PremiumLogin({ onLoginSuccess }: PremiumLoginProps) {
                 e.preventDefault();
                 window.location.hash = '';
               }}
-              className="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 underline font-medium transition-colors"
+              className="text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200"
             >
-              ← Back to Feedback Form
+              Back to public feedback
             </a>
           </motion.div>
         </div>

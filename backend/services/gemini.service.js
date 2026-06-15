@@ -1,4 +1,5 @@
 import { config } from '../config.js';
+import { analyzeWithPython } from './python-ai.service.js';
 
 const categoryKeywords = {
   Bug: ['bug', 'error', 'crash', 'broken', 'issue', 'problem', 'not working', 'failed'],
@@ -144,6 +145,12 @@ function fallbackAnalysis(title, description) {
 }
 
 export async function analyzeWithGemini(title, description) {
+  try {
+    return await analyzeWithPython(title, description);
+  } catch (error) {
+    console.warn('Python AI analysis unavailable:', error?.message || error);
+  }
+
   if (!config.geminiApiKey) {
     return fallbackAnalysis(title, description);
   }

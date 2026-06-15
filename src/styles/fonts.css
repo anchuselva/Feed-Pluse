@@ -1,0 +1,6 @@
+/* Local-first font stacks keep FeedPulse fast and polished without blocking on a CDN. */
+:root {
+  --font-sans: "Aptos", "Segoe UI Variable", "Inter", "SF Pro Display", system-ui, sans-serif;
+  --font-display: "Aptos Display", "Segoe UI Variable Display", "Inter", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}

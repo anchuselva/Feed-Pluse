@@ -1,4 +1,4 @@
-import { Feedback, FeedbackCategory, FeedbackStatus, LoginCredentials, AuthResponse, FeedbackFilters } from '../types';
+import { AiAnalysis, Feedback, FeedbackCategory, FeedbackStatus, LoginCredentials, AuthResponse, FeedbackFilters } from '../types';
 
 const STORAGE_KEYS = {
   AUTH_TOKEN: 'feedpulse_auth_token',
@@ -96,6 +96,17 @@ export const apiService = {
 
     const payload = await handleResponse(response);
     return normalizeFeedback(payload.data);
+  },
+
+  previewFeedback: async (title: string, description: string): Promise<AiAnalysis> => {
+    const response = await fetch(buildUrl('/api/feedback/preview'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, description }),
+    });
+
+    const payload = await handleResponse(response);
+    return payload.data;
   },
 
   getFeedback: async (filters?: FeedbackFilters): Promise<{ items: Feedback[]; total: number }> => {

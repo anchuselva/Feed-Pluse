@@ -78,6 +78,28 @@ export const createFeedback = async (req, res) => {
   });
 };
 
+export const previewFeedbackAnalysis = async (req, res) => {
+  const input = sanitizeFeedbackInput(req.body);
+  const { title, description } = input;
+
+  if (!title || !description || description.length < 20) {
+    return res.status(400).json({
+      success: false,
+      data: null,
+      error: 'Title and a description of at least 20 characters are required',
+      message: 'Add more detail before requesting AI guidance',
+    });
+  }
+
+  const analysis = await analyzeWithGemini(title, description);
+  return res.status(200).json({
+    success: true,
+    data: analysis,
+    error: null,
+    message: 'AI feedback preview generated',
+  });
+};
+
 export const getFeedbackList = async (req, res) => {
   const { category, status, search, sort = 'createdAt', order = 'desc', page = '1', limit = '50' } = req.query;
 

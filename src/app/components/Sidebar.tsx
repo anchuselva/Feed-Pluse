@@ -1,15 +1,7 @@
-import React, { useState } from 'react';
-import {
-  LayoutDashboard,
-  MessageSquare,
-  BarChart3,
-  Menu,
-  X,
-  Moon,
-  Sun,
-} from 'lucide-react';
-import { Button } from './ui/Button';
+import { useState } from 'react';
+import { BarChart3, ChevronLeft, LayoutDashboard, Menu, MessageSquare, Moon, Radio, Sun, X } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
+import { BrandMark } from './BrandMark';
 import { cn } from '../lib/utils';
 
 interface SidebarProps {
@@ -18,130 +10,88 @@ interface SidebarProps {
 }
 
 export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-
   const menuItems = [
-    { id: 'dashboard' as const, label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'feedback' as const, label: 'Feedback', icon: MessageSquare },
-    { id: 'analytics' as const, label: 'Analytics', icon: BarChart3 },
+    { id: 'dashboard' as const, label: 'Overview', caption: 'Signal health', icon: LayoutDashboard, number: '01' },
+    { id: 'feedback' as const, label: 'Inbox', caption: 'Customer voices', icon: MessageSquare, number: '02' },
+    { id: 'analytics' as const, label: 'Patterns', caption: 'Trends and themes', icon: BarChart3, number: '03' },
   ];
 
-  const FeedPulseLogo = () => (
-    <svg viewBox="0 0 32 32" className="w-6 h-6" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" fill="rgba(255,255,255,0.16)" />
-      <path
-        d="M5.5 20.5 L10 20.5 L13 14.5 L16 22.5 L19.5 12.5 L23 20.5 L26.5 20.5"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="26.5" cy="20.5" r="2" fill="currentColor" />
-    </svg>
-  );
+  const chooseTab = (tab: 'dashboard' | 'feedback' | 'analytics') => {
+    onTabChange(tab);
+    setMobileOpen(false);
+  };
 
   return (
     <>
-      {/* Mobile Overlay */}
-      {!collapsed && (
-        <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
-          onClick={() => setCollapsed(true)}
-        />
-      )}
+      {mobileOpen && <button aria-label="Close navigation" className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm lg:hidden" onClick={() => setMobileOpen(false)} />}
 
-      {/* Sidebar */}
-      <aside
-        className={cn(
-          "fixed left-0 top-0 z-50 h-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200 dark:border-gray-800 transition-all duration-300",
-          collapsed ? "-translate-x-full lg:translate-x-0 lg:w-20" : "w-64"
-        )}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-800">
-          {!collapsed && (
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/40">
-                <FeedPulseLogo />
-              </div>
-              <div>
-                <h1 className="font-bold text-gray-900 dark:text-white">FeedPulse</h1>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Feedback, refined.</p>
-              </div>
-            </div>
-          )}
-          <button
-            onClick={() => setCollapsed(!collapsed)}
-            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          >
-            {collapsed ? <Menu className="w-5 h-5" /> : <X className="w-5 h-5" />}
-          </button>
+      <aside className={cn(
+        'fixed left-3 top-3 z-50 flex h-[calc(100vh-1.5rem)] flex-col overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#080f20]/95 text-slate-100 shadow-2xl shadow-black/30 backdrop-blur-2xl transition-all duration-500',
+        compact ? 'w-[5.25rem]' : 'w-[17rem]',
+        mobileOpen ? 'translate-x-0' : '-translate-x-[120%] lg:translate-x-0',
+      )}>
+        <div className="relative border-b border-white/10 p-4">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent" />
+          <div className="flex items-center justify-between gap-2">
+            <BrandMark compact={compact} />
+            {!compact && (
+              <button onClick={() => setCompact(true)} className="rounded-xl border border-white/10 p-2 text-slate-400 transition hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-200">
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Navigation */}
-        <nav className="p-4 space-y-2">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-
-            return (
-              <button
-                key={item.id}
-                onClick={() => onTabChange(item.id)}
-                className={cn(
-                  "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
-                  isActive
-                    ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/50"
-                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                )}
-              >
-                <Icon
-                  className={cn(
-                    "w-5 h-5 transition-transform group-hover:scale-110",
-                    isActive && "drop-shadow-lg"
+        <div className="px-3 pt-5">
+          {!compact && <p className="px-3 text-[0.6rem] font-bold uppercase tracking-[0.28em] text-slate-500">Control room</p>}
+          <nav className="mt-3 space-y-2">
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button key={item.id} onClick={() => chooseTab(item.id)} className={cn(
+                  'group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-left transition-all duration-300',
+                  active ? 'border-cyan-300/25 bg-cyan-300/10 text-white shadow-lg shadow-cyan-500/10' : 'border-transparent text-slate-400 hover:border-white/10 hover:bg-white/5 hover:text-white',
+                )}>
+                  {active && <span className="absolute bottom-3 left-0 top-3 w-0.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,.8)]" />}
+                  <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition', active ? 'bg-cyan-300 text-slate-950' : 'bg-white/5 group-hover:bg-white/10')}>
+                    <Icon className="h-4.5 w-4.5" />
+                  </span>
+                  {!compact && (
+                    <>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold">{item.label}</span>
+                        <span className="mt-0.5 block truncate text-[0.65rem] text-slate-500">{item.caption}</span>
+                      </span>
+                      <span className="font-mono text-[0.6rem] text-slate-600">{item.number}</span>
+                    </>
                   )}
-                />
-                {!collapsed && (
-                  <span className="font-medium">{item.label}</span>
-                )}
-                {isActive && !collapsed && (
-                  <div className="ml-auto w-2 h-2 rounded-full bg-white" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
-        {/* Theme Toggle */}
-        <div className="absolute bottom-6 left-0 right-0 px-4">
-          <button
-            onClick={toggleTheme}
-            className={cn(
-              "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 group"
-            )}
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-5 h-5 transition-transform group-hover:rotate-180 duration-500" />
-            ) : (
-              <Moon className="w-5 h-5 transition-transform group-hover:-rotate-12 duration-500" />
-            )}
-            {!collapsed && (
-              <span className="font-medium">
-                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-              </span>
-            )}
+        <div className="mt-auto space-y-3 p-3">
+          {!compact && (
+            <div className="rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.06] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-200"><Radio className="h-3.5 w-3.5 animate-pulse" /> Listening live</div>
+              <p className="mt-2 text-[0.68rem] leading-5 text-slate-400">AI is sorting incoming customer signals.</p>
+            </div>
+          )}
+          <button onClick={toggleTheme} className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3 text-slate-400 transition hover:bg-white/10 hover:text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5">{theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</span>
+            {!compact && <span className="text-sm font-semibold">{theme === 'dark' ? 'Light interface' : 'Dark interface'}</span>}
           </button>
+          {compact && <button onClick={() => setCompact(false)} className="flex w-full items-center justify-center rounded-2xl border border-white/10 p-3 text-slate-400 hover:bg-white/10 hover:text-white"><Menu className="h-4 w-4" /></button>}
         </div>
       </aside>
 
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setCollapsed(false)}
-        className="fixed bottom-6 right-6 z-30 lg:hidden flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/50"
-      >
-        <Menu className="w-6 h-6" />
+      <button onClick={() => setMobileOpen(true)} className="fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/30 bg-slate-950 text-cyan-200 shadow-xl shadow-cyan-500/20 lg:hidden">
+        {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
     </>
   );

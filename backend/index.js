@@ -17,7 +17,10 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   return res.status(200).json({
     success: true,
-    data: 'FeedPulse API is healthy',
+    data: {
+      api: 'healthy',
+      database: mongoose.connection.readyState === 1 ? 'connected' : 'connecting',
+    },
     error: null,
     message: 'API running',
   });
@@ -30,14 +33,15 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 mongoose.set('strictQuery', false);
+app.listen(config.port, () => {
+  console.log(`FeedPulse API listening on http://localhost:${config.port}`);
+});
+
 mongoose
-  .connect(config.mongoUri)
+  .connect(config.mongoUri, { serverSelectionTimeoutMS: 10000 })
   .then(() => {
-    app.listen(config.port, () => {
-      console.log(`FeedPulse API listening on http://localhost:${config.port}`);
-    });
+    console.log('FeedPulse database connected');
   })
   .catch((error) => {
     console.error('Failed to connect to MongoDB:', error);
-    process.exit(1);
   });

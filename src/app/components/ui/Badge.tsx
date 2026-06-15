@@ -9,13 +9,13 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors",
+        "inline-flex items-center rounded-full border px-3 py-1 text-[0.68rem] font-bold tracking-wide transition-all duration-300",
         {
-          "bg-indigo-100 text-indigo-800": variant === "default",
-          "bg-green-100 text-green-800": variant === "success",
-          "bg-yellow-100 text-yellow-800": variant === "warning",
-          "bg-red-100 text-red-800": variant === "danger",
-          "bg-gray-100 text-gray-800": variant === "secondary",
+          "border-cyan-300/20 bg-cyan-300/10 text-cyan-700 dark:text-cyan-200": variant === "default",
+          "border-emerald-300/20 bg-emerald-300/10 text-emerald-700 dark:text-emerald-200": variant === "success",
+          "border-amber-300/20 bg-amber-300/10 text-amber-700 dark:text-amber-200": variant === "warning",
+          "border-rose-300/20 bg-rose-300/10 text-rose-700 dark:text-rose-200": variant === "danger",
+          "border-slate-300/20 bg-slate-300/10 text-slate-700 dark:text-slate-300": variant === "secondary",
         },
         className
       )}

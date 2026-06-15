@@ -2,6 +2,18 @@ export type FeedbackCategory = 'Bug' | 'Feature Request' | 'Improvement' | 'Othe
 export type FeedbackStatus = 'New' | 'In Review' | 'Resolved';
 export type Sentiment = 'Positive' | 'Neutral' | 'Negative';
 
+export interface AiAnalysis {
+  category: FeedbackCategory;
+  sentiment: Sentiment;
+  priority_score: number;
+  summary: string;
+  tags: string[];
+  suggestions?: string[];
+  confidence?: number;
+  engine?: string;
+  ai_processed?: boolean;
+}
+
 export interface Feedback {
   id: string;
   title: string;

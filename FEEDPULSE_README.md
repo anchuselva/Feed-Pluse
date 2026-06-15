@@ -24,13 +24,30 @@ A modern, full-featured feedback management system with AI-powered analysis buil
   - Status management dropdown
   - Detailed feedback modal view
 
-### AI Analysis (Simulated)
+### AI Analysis
 Each feedback submission is automatically analyzed for:
 - **Category Detection**: Intelligent categorization based on content
 - **Sentiment Analysis**: Positive, Neutral, or Negative
 - **Priority Scoring**: 1-10 scale based on urgency and sentiment
 - **Smart Summary**: Concise summary of the feedback
 - **Auto-tagging**: Relevant tags extracted from content
+- **Feedback coaching**: Users receive suggestions before submitting
+
+FeedPulse now prefers a local, dependency-free Python NLP service. If that
+service is unavailable, the Node backend automatically uses its built-in
+analyzer, and can optionally use Gemini when configured.
+
+### Run the complete app
+
+Open three terminals:
+
+```bash
+npm run serve:ai
+npm run serve:backend
+npm run dev -- --configLoader runner
+```
+
+The Python service requires Python 3.9 or newer and runs on port `8000`.
 
 ## 🎨 UI/UX Highlights
 

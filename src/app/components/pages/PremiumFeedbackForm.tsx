@@ -4,11 +4,13 @@ import { Input } from '../ui/Input';
 import { Textarea } from '../ui/Textarea';
 import { Label } from '../ui/Label';
 import { Select } from '../ui/Select';
-import { FeedbackCategory } from '../../types';
+import { AiAnalysis, FeedbackCategory } from '../../types';
 import { apiService } from '../../services/api.service';
-import { ArrowRight, CheckCircle, Loader2, Mail, Sparkles, User, Rocket, ShieldCheck, Layers, MessageSquare } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CheckCircle, Gauge, Lightbulb, Loader2, Mail, Sparkles, User, Rocket, ShieldCheck, Layers, MessageSquare } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion } from 'motion/react';
+import { PublicNavbar } from '../PublicNavbar';
+import { SignalSculpture } from '../SignalSculpture';
 
 export function PremiumFeedbackForm() {
   const [title, setTitle] = useState('');
@@ -18,6 +20,27 @@ export function PremiumFeedbackForm() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [analysis, setAnalysis] = useState<AiAnalysis | null>(null);
+
+  const handlePreview = async () => {
+    if (!title.trim() || description.length < 20) {
+      toast.error('Add a title and at least 20 characters before using AI guidance.');
+      return;
+    }
+
+    setPreviewLoading(true);
+    try {
+      const result = await apiService.previewFeedback(title, description);
+      setAnalysis(result);
+      setCategory(result.category);
+      toast.success('AI guidance is ready.');
+    } catch (err) {
+      toast.error('AI guidance is temporarily unavailable.');
+    } finally {
+      setPreviewLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,6 +74,7 @@ export function PremiumFeedbackForm() {
       setCategory('Bug');
       setName('');
       setEmail('');
+      setAnalysis(null);
 
       setTimeout(() => setSuccess(false), 5000);
     } catch (err) {
@@ -64,39 +88,45 @@ export function PremiumFeedbackForm() {
   const isDescriptionValid = characterCount >= 20;
 
   return (
-    <div className="min-h-screen bg-[#081129] text-slate-100">
+    <div className="relative min-h-screen overflow-hidden bg-[#070d1d] text-slate-100">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.2),_transparent_35%),radial-gradient(circle_at_80%_20%,_rgba(99,102,241,0.14),_transparent_18%)] pointer-events-none" />
-      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-10 sm:px-6 lg:px-8">
+      <div className="modern-grid absolute inset-0 pointer-events-none" />
+      <div className="ambient-orb absolute -left-24 top-16 h-72 w-72 bg-cyan-400/40" />
+      <div className="ambient-orb ambient-orb-delayed absolute -right-24 top-1/3 h-80 w-80 bg-violet-500/35" />
+      <PublicNavbar onAdminClick={() => { window.location.hash = 'login'; }} />
+      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-10 pt-8 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] items-start">
           <motion.section
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="space-y-8 rounded-[2rem] border border-white/10 bg-slate-950/80 p-8 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl"
+            className="surface-lift hairline-panel space-y-8 rounded-[2rem] bg-slate-950/75 p-8 shadow-2xl shadow-cyan-500/10 backdrop-blur-2xl"
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-xl">
-                <p className="text-xs uppercase tracking-[0.28em] text-cyan-300/80">FeedPulse</p>
-                <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                  Submit feedback once; AI turns it into instant, actionable insight.
+                <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/5 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-cyan-300/80">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> Customer signal, decoded
+                </p>
+                <h1 className="editorial-reveal font-display mt-4 text-4xl font-semibold text-white sm:text-6xl">
+                  <span>Submit </span><span>feedback </span><span>once; </span><span>AI turns it </span><span>into actionable </span><span className="text-cyan-200">signal.</span>
                 </h1>
                 <p className="mt-4 text-lg leading-8 text-slate-300">
                   A modern feedback workflow that transforms reports into clear priorities, summaries, and follow-up signals powered by AI.
                 </p>
               </div>
 
-              <div className="rounded-[1.75rem] border border-cyan-500/15 bg-cyan-500/10 p-5 text-cyan-100 shadow-lg shadow-cyan-500/10">
-                <div className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.24em] text-cyan-200/90">
-                  <ShieldCheck className="h-5 w-5" /> Live protection
+              <div className="min-w-[230px] space-y-4">
+                <SignalSculpture />
+                <div className="rounded-[1.3rem] border border-cyan-500/15 bg-cyan-500/[0.06] p-4 text-cyan-100">
+                  <div className="flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-cyan-200/90">
+                    <ShieldCheck className="h-4 w-4" /> Protected channel
+                  </div>
                 </div>
-                <p className="mt-3 text-sm text-slate-200 leading-6">
-                  Built-in rate limiting stops abuse and keeps your feedback channel healthy.
-                </p>
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-6 shadow-lg shadow-slate-900/30">
+              <div className="surface-lift rounded-[1.75rem] border border-white/10 bg-white/5 p-6 shadow-lg shadow-slate-900/30">
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-cyan-500/15 text-cyan-300">
                   <Rocket className="h-6 w-6" />
                 </div>
@@ -105,7 +135,7 @@ export function PremiumFeedbackForm() {
                   Let your team receive ideas, bug reports, and suggestions with no barrier to entry.
                 </p>
               </div>
-              <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-6 shadow-lg shadow-slate-900/30">
+              <div className="surface-lift rounded-[1.75rem] border border-white/10 bg-white/5 p-6 shadow-lg shadow-slate-900/30">
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-violet-500/15 text-violet-300">
                   <Layers className="h-6 w-6" />
                 </div>
@@ -118,13 +148,13 @@ export function PremiumFeedbackForm() {
 
             <div className="grid gap-4 sm:grid-cols-3">
               {[
-                { label: 'Bug', value: '🐛', description: 'Real issues' },
-                { label: 'Feature', value: '✨', description: 'New ideas' },
-                { label: 'Improve', value: '🚀', description: 'Better experiences' },
+                { label: 'Bug', value: '01', description: 'Real issues' },
+                { label: 'Feature', value: '02', description: 'New ideas' },
+                { label: 'Improve', value: '03', description: 'Better experiences' },
               ].map((item) => (
-                <div key={item.label} className="rounded-[1.75rem] bg-slate-900/80 p-5 text-slate-200 ring-1 ring-white/10">
+                <div key={item.label} className="surface-lift rounded-[1.75rem] bg-slate-900/80 p-5 text-slate-200 ring-1 ring-white/10">
                   <div className="flex items-center gap-3 text-xl">
-                    <span>{item.value}</span>
+                    <span className="font-mono text-xs text-cyan-300/70">{item.value}</span>
                     <p className="font-semibold text-white">{item.label}</p>
                   </div>
                   <p className="mt-3 text-sm leading-6 text-slate-400">{item.description}</p>
@@ -158,7 +188,8 @@ export function PremiumFeedbackForm() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/95 shadow-2xl shadow-black/20"
+              id="feedback-form"
+              className="surface-lift hairline-panel scroll-mt-28 overflow-hidden rounded-[2rem] bg-slate-950/90 shadow-2xl shadow-black/20 backdrop-blur-2xl"
             >
               <div className="bg-gradient-to-r from-cyan-500/15 via-slate-950 to-violet-500/10 p-8">
                 <div className="flex items-center gap-4">
@@ -167,7 +198,7 @@ export function PremiumFeedbackForm() {
                   </div>
                   <div>
                     <p className="text-sm uppercase tracking-[0.24em] text-cyan-200/70">Feedback Form</p>
-                    <h2 className="mt-2 text-3xl font-semibold text-white">Share what matters</h2>
+                    <h2 className="font-display mt-2 text-3xl font-semibold text-white">Share what matters</h2>
                   </div>
                 </div>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-slate-300">
@@ -272,8 +303,69 @@ export function PremiumFeedbackForm() {
 
                   <div className="space-y-4">
                     <Button
+                      type="button"
+                      variant="outline"
+                      className="shine-button w-full rounded-3xl border-cyan-400/30 bg-cyan-400/10 text-cyan-100 hover:bg-cyan-400/20"
+                      size="lg"
+                      disabled={previewLoading || loading || !title.trim() || !isDescriptionValid}
+                      onClick={handlePreview}
+                    >
+                      {previewLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <BrainCircuit className="mr-2 h-5 w-5" />}
+                      {previewLoading ? 'Analyzing with Python AI...' : 'Get AI guidance before submitting'}
+                    </Button>
+
+                    {analysis && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        id="ai-coach"
+                        className="scroll-mt-28 space-y-5 rounded-[1.75rem] border border-cyan-400/20 bg-cyan-400/5 p-5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <BrainCircuit className="h-5 w-5 text-cyan-300" />
+                            <div>
+                              <p className="font-semibold text-white">AI feedback coach</p>
+                              <p className="text-xs text-slate-400">{analysis.engine || 'FeedPulse AI'} analysis</p>
+                            </div>
+                          </div>
+                          <div className="flex gap-2 text-xs font-medium">
+                            <span className="rounded-full bg-violet-400/10 px-3 py-1 text-violet-200">{analysis.sentiment}</span>
+                            <span className="rounded-full bg-amber-400/10 px-3 py-1 text-amber-200">Priority {analysis.priority_score}/10</span>
+                          </div>
+                        </div>
+
+                        <div className="rounded-2xl bg-slate-900/70 p-4">
+                          <div className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-200">
+                            <Gauge className="h-4 w-4 text-cyan-300" /> AI summary
+                          </div>
+                          <p className="text-sm leading-6 text-slate-300">{analysis.summary}</p>
+                        </div>
+
+                        <div className="flex flex-wrap gap-2">
+                          {analysis.tags.map((tag) => (
+                            <span key={tag} className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300">#{tag}</span>
+                          ))}
+                        </div>
+
+                        {analysis.suggestions && analysis.suggestions.length > 0 && (
+                          <div>
+                            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-200">
+                              <Lightbulb className="h-4 w-4 text-amber-300" /> Make your feedback more actionable
+                            </div>
+                            <ul className="space-y-2 text-sm text-slate-300">
+                              {analysis.suggestions.map((suggestion) => (
+                                <li key={suggestion} className="rounded-2xl bg-slate-900/70 px-4 py-3">{suggestion}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
+
+                    <Button
                       type="submit"
-                      className="w-full rounded-3xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 text-slate-950 shadow-lg shadow-cyan-500/20 hover:opacity-95"
+                      className="shine-button w-full rounded-3xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 text-slate-950 shadow-lg shadow-cyan-500/20 hover:shadow-xl hover:shadow-cyan-500/30"
                       size="lg"
                       disabled={loading || !title.trim() || !isDescriptionValid}
                     >
@@ -323,6 +415,17 @@ export function PremiumFeedbackForm() {
 
           </div>
         </div>
+        <footer className="mt-10 flex flex-col gap-4 rounded-[1.6rem] border border-white/10 bg-slate-950/55 px-5 py-4 text-xs text-slate-500 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
+            FeedPulse signal network is operational
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
+            <span>Private by design</span>
+            <span>AI-assisted</span>
+            <span>Human-reviewed</span>
+          </div>
+        </footer>
       </div>
     </div>
   );

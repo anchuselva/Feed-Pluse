@@ -204,34 +204,39 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
   }, [currentPage, pageCount]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="dashboard-shell relative min-h-screen bg-slate-100 dark:bg-[#070d1d]">
+      <div className="modern-grid fixed inset-0 pointer-events-none opacity-50" />
+      <div className="ambient-orb fixed -right-36 top-20 h-96 w-96 bg-cyan-400/20" />
+      <div className="ambient-orb ambient-orb-delayed fixed bottom-0 left-1/3 h-80 w-80 bg-violet-500/15" />
       <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <div className="lg:pl-64 transition-all duration-300">
-        {/* Top Navbar */}
+      <div className="lg:pl-[18.5rem] transition-all duration-500">
         <motion.nav
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="sticky top-0 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800"
+          className="sticky top-3 z-30 mx-3 rounded-[1.6rem] border border-slate-200/80 bg-white/80 shadow-xl shadow-slate-900/5 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/75"
         >
-          <div className="px-6 py-4">
+          <div className="px-5 py-3.5">
             <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {activeTab === 'dashboard' && 'Dashboard'}
-                  {activeTab === 'feedback' && 'Feedback Management'}
-                  {activeTab === 'analytics' && 'Analytics'}
+              <div className="flex items-center gap-4">
+                <div className="hidden h-11 w-11 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-500 sm:flex dark:text-cyan-200">
+                  {activeTab === 'dashboard' && <TrendingUp className="h-5 w-5" />}
+                  {activeTab === 'feedback' && <MessageSquare className="h-5 w-5" />}
+                  {activeTab === 'analytics' && <BarChart3 className="h-5 w-5" />}
+                </div>
+                <div>
+                <p className="text-[0.6rem] font-bold uppercase tracking-[0.26em] text-cyan-600 dark:text-cyan-300/70">FeedPulse / Live workspace</p>
+                <h1 className="font-display mt-1 text-xl font-semibold text-gray-900 dark:text-white">
+                  {activeTab === 'dashboard' && 'Signal overview'}
+                  {activeTab === 'feedback' && 'Voice inbox'}
+                  {activeTab === 'analytics' && 'Pattern intelligence'}
                 </h1>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {activeTab === 'dashboard' && 'Overview of all feedback'}
-                  {activeTab === 'feedback' && 'Manage and respond to feedback'}
-                  {activeTab === 'analytics' && 'Insights and trends'}
-                </p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="hidden md:flex items-center gap-3 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-xl">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white">
+              <div className="flex items-center gap-2">
+                <div className="hidden items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 px-3 py-2 md:flex dark:border-white/10 dark:bg-white/5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-500 text-slate-950">
                     <User className="w-4 h-4" />
                   </div>
                   <div>
@@ -248,7 +253,7 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
                   variant="outline"
                   onClick={onLogout}
                   size="sm"
-                  className="border-gray-200 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-950 hover:border-red-200 dark:hover:border-red-800 hover:text-red-600 dark:hover:text-red-400 transition-all"
+                  className="rounded-xl border-gray-200 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-950 hover:border-red-200 dark:hover:border-red-800 hover:text-red-600 dark:hover:text-red-400 transition-all"
                 >
                   <LogOut className="w-4 h-4 mr-2" />
                   Logout
@@ -258,7 +263,8 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
           </div>
         </motion.nav>
 
-        <div className="p-6 space-y-6">
+        <div className="relative space-y-6 p-4 pt-7 sm:p-6 sm:pt-8">
+          <div className="signal-line absolute left-8 right-8 top-1 h-px opacity-60" />
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {loading ? (
@@ -280,8 +286,8 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
                     <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Feedback</p>
                     <MessageSquare className="w-5 h-5 text-indigo-500 group-hover:scale-110 transition-transform" />
                   </div>
-                  <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.total}</p>
-                  <div className="mt-2 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full" />
+                  <p className="font-display text-4xl font-semibold text-gray-900 dark:text-white">{stats.total}</p>
+                  <div className="signal-line mt-4 h-px rounded-full" />
                 </motion.div>
 
                 <motion.div
@@ -294,8 +300,8 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
                     <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Open Items</p>
                     <Clock className="w-5 h-5 text-orange-500 group-hover:scale-110 transition-transform" />
                   </div>
-                  <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.open}</p>
-                  <div className="mt-2 h-1 bg-gradient-to-r from-orange-500 to-red-600 rounded-full" />
+                  <p className="font-display text-4xl font-semibold text-gray-900 dark:text-white">{stats.open}</p>
+                  <div className="mt-4 h-px rounded-full bg-gradient-to-r from-amber-400/80 via-rose-400/60 to-transparent" />
                 </motion.div>
 
                 <motion.div
@@ -308,8 +314,8 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
                     <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Avg Priority</p>
                     <TrendingUp className="w-5 h-5 text-green-500 group-hover:scale-110 transition-transform" />
                   </div>
-                  <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.avgPriority}</p>
-                  <div className="mt-2 h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full" />
+                  <p className="font-display text-4xl font-semibold text-gray-900 dark:text-white">{stats.avgPriority}</p>
+                  <div className="mt-4 h-px rounded-full bg-gradient-to-r from-emerald-400/80 to-transparent" />
                 </motion.div>
 
                 <motion.div
@@ -322,8 +328,8 @@ export function PremiumDashboard({ onLogout }: PremiumDashboardProps) {
                     <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Top Tag</p>
                     <Tag className="w-5 h-5 text-purple-500 group-hover:scale-110 transition-transform" />
                   </div>
-                  <p className="text-3xl font-bold text-gray-900 dark:text-white truncate">{stats.mostCommonTag}</p>
-                  <div className="mt-2 h-1 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full" />
+                  <p className="font-display truncate text-4xl font-semibold text-gray-900 dark:text-white">{stats.mostCommonTag}</p>
+                  <div className="mt-4 h-px rounded-full bg-gradient-to-r from-violet-400/80 to-transparent" />
                 </motion.div>
               </>
             )}
